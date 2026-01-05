@@ -1,4 +1,4 @@
-import { readConfig, setUser } from "../config.js";
+import { readConfig, setUser } from "../config";
 import { createUser, getUsers } from "../lib/db/queries/users";
 
 export async function handlerLogin(cmdName: string, ...args: string[]) {

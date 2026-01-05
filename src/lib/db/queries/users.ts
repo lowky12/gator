@@ -1,7 +1,7 @@
 import { db } from "..";
 import { eq } from "drizzle-orm";
-import { users } from "../schema.js";
-import { firstOrUndefined } from "./utils.js";
+import { users } from "../schema";
+import { firstOrUndefined } from "./utils";
 
 export async function createUser(name: string) {
     const [result] = await db.insert(users).values({ name: name }).returning();
