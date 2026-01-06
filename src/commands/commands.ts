@@ -20,16 +20,3 @@ export async function runCommand(registry: CommandsRegistry, cmdName: string, ..
 
     await handler(cmdName, ...args);
 }
-
-export function middlewareLoggedIn(handler: UserCommandHandler): CommandHandler {
-    return async (cmdName: string, ...args: string[]) => {
-        const config = readConfig();
-        const user = await getUser(config.currentUserName);
-
-        if (!user) {
-            throw new Error(`User ${config.currentUserName} not found`);
-        }
-
-        await handler(cmdName, user, ...args);
-    }
-}

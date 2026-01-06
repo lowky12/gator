@@ -1,7 +1,6 @@
-import { readConfig } from "src/config";
 import { createFeed, getFeeds } from "../lib/db/queries/feeds";
 import { createFeedFollow } from "../lib/db/queries/feed-follows";
-import { getUser, getUserById } from "../lib/db/queries/users";
+import { getUserById } from "../lib/db/queries/users";
 import { Feed, User } from "src/lib/db/schema";
 import { printFeedFollow } from "./feed-follows";
 
