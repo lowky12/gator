@@ -31,12 +31,16 @@ export async function getFeedFollowsForUser(id: string) {
     const result = await db.select({
         ...getTableColumns(feedFollows),
         feedName: feeds.name,
-    }).from(feedFollows).where(eq(feedFollows.userId, id))
-        .innerJoin(feeds, eq(feedFollows.feedId, feeds.id));
+    })
+    .from(feedFollows)
+    .innerJoin(feeds, eq(feedFollows.feedId, feeds.id))
+    .where(eq(feedFollows.userId, id));
 
     return result;
 }
 
-export async function deleteFeedFollow(userId: string, feedId: string) {
-    await db.delete(feedFollows).where(and(eq(feedFollows.userId, userId), eq(feedFollows.feedId, feedId)))
+export async function deleteFeedFollow(feedId: string, userId: string) {
+    const [result] = await db.delete(feedFollows).where(and(eq(feedFollows.feedId, feedId), eq(feedFollows.userId, userId))).returning();
+
+    return result;
 }

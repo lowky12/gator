@@ -1,1 +1,1 @@
-* GATOR
+* gator

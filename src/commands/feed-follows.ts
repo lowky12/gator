@@ -48,7 +48,10 @@ export async function handlerUnfollow(cmdName: string, user: User, ...args: stri
         throw new Error(`Feed not found: ${feedURL}`);
     }
 
-    await deleteFeedFollow(user.id, feed.id);
+    const result = await deleteFeedFollow(feed.id, user.id);
+    if (!result) {
+        throw new Error(`Failed to unfollow feed: ${feedURL}`);
+    }
 
-    console.log(`Feed follow removed:`);
+    console.log(`%s unfollowed successfully!`, feed.name);
 }
