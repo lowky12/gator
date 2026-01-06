@@ -36,3 +36,7 @@ export async function getFeedFollowsForUser(id: string) {
 
     return result;
 }
+
+export async function deleteFeedFollow(userId: string, feedId: string) {
+    await db.delete(feedFollows).where(and(eq(feedFollows.userId, userId), eq(feedFollows.feedId, feedId)))
+}
